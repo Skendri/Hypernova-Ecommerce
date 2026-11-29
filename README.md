@@ -94,7 +94,7 @@ Before installing and running the application locally, make sure the following t
 
 4. Create the database named `hypernova_ecommerce` or the name configured in your environment file.
 
-5. Import the SQL files available in `database/` when needed. The blog posts schema is available in `database/blog_posts.sql`.
+5. Import `database/schema.sql` once against the created database. It contains the complete baseline schema: `userdata`, `products`, `blog_posts`, and `login_rate_limits`. The older individual files remain available for applying individual features to databases created before the baseline schema was added.
 
 ### Email verification
 

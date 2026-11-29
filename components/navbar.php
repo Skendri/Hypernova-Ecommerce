@@ -1,26 +1,28 @@
 <?php
 
 require __DIR__ . "/../config/database.php";
+require_once __DIR__ . '/../includes/session.php';
 require_once __DIR__ . '/../includes/cart_helpers.php';
 
-$stmt = $linkConnect->prepare(
-    "SELECT username FROM userdata WHERE id = ?"
-);
+$user = null;
 
-$stmt->bind_param("i", $_SESSION["user_id"]);
-$stmt->execute();
+if (isset($_SESSION["user_id"])) {
+    $stmt = $linkConnect->prepare(
+        "SELECT username FROM userdata WHERE id = ?"
+    );
 
-$result = $stmt->get_result();
+    $stmt->bind_param("i", $_SESSION["user_id"]);
+    $stmt->execute();
 
-$user = $result->fetch_assoc();
+    $result = $stmt->get_result();
+    $user = $result->fetch_assoc() ?: null;
 
-if (!$user) {
-    destroyAppSession();
-    header("Location: ../login.php");
-    exit();
+    if (!$user) {
+        destroyAppSession();
+    }
+
+    $stmt->close();
 }
-
-$stmt->close();
 
 ?>
 <!-- css for navbar -->
@@ -189,9 +191,7 @@ $stmt->close();
                         <i class="fa-regular fa-circle-user fa-2xl"></i>
                     </div>
 
-                    <span>
-                        <?php echo htmlspecialchars($user["username"], ENT_QUOTES, 'UTF-8'); ?>
-                    </span>
+                    <span><?php echo $user ? htmlspecialchars($user["username"], ENT_QUOTES, 'UTF-8') : 'Account'; ?></span>
 
                 </a>
 
@@ -202,8 +202,13 @@ $stmt->close();
                             <span class="badge rounded-pill text-bg-light text-primary" id="cartCount"><?php echo cart_item_count(); ?></span>
                         </a>
                     </li>
-                    <li><a class="dropdown-item" href="../pages/dashboard.php">Dashboard</a></li>
-                    <li><a class="dropdown-item" href="../auth/logout.php">Logout</a></li>
+                    <?php if ($user): ?>
+                        <li><a class="dropdown-item" href="../pages/dashboard.php">Dashboard</a></li>
+                        <li><a class="dropdown-item" href="../auth/logout.php">Logout</a></li>
+                    <?php else: ?>
+                        <li><a class="dropdown-item" href="../auth/login.php">Login</a></li>
+                        <li><a class="dropdown-item" href="../auth/register.php">Register</a></li>
+                    <?php endif; ?>
                 </ul>
                 </div>
             </div>
