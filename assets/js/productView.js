@@ -215,7 +215,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setControlsDisabled(false);
 
     const price = Number(product.price) || 0;
-    const oldPrice = price * 1.38;
 
     state.product = product;
     state.images = getProductImages(product.image);
@@ -224,7 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.category.textContent = product.category || "Product";
     elements.title.textContent = product.title || "Untitled Product";
     elements.price.textContent = money(price);
-    elements.oldPrice.textContent = money(oldPrice);
     // setRichDescription(elements.description, product.description, "");
     setRichDescription(
       elements.longDescription,

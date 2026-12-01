@@ -23,7 +23,7 @@
                 <div class="d-flex justify-content-between mt-3"><span>Items</span><span id="cartQuantity">0</span></div>
                 <div class="d-flex justify-content-between border-top pt-3 mt-3 fw-bold fs-5"><span>Total</span><span id="cartTotal">$0.00</span></div>
                 <button class="btn btn-primary w-100 mt-4" id="checkoutButton" disabled>Checkout</button>
-                <small class="text-muted d-block mt-3">Checkout and payments can be connected next.</small>
+                <small class="text-muted d-block mt-3">Orders are placed with cash on delivery.</small>
             </div></div></aside>
         </div>
     </main>
@@ -31,5 +31,3 @@
     <script src="../assets/js/cart.js"></script>
 </body>
 </html>
-
-

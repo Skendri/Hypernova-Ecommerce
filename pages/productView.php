@@ -39,21 +39,13 @@ require_once __DIR__ . '/../includes/session.php';
                 <div class="eyebrow">Hypernova Market</div>
                 <h1 id="productTitle">Premium Wireless Headphones</h1>
 
-                <div class="rating-row">
-                    <span class="rating-score">4.8</span>
-                    <span class="stars" aria-label="Rated 4.8 out of 5">â˜…â˜…â˜…â˜…â˜…</span>
-                    <a href="#reviews">Ratings & Reviews</a>
-                    <span class="soft-divider"></span>
-                    <span>223 views</span>
-                    <span>120 likes</span>
-                </div>
+                <div class="rating-row" hidden></div>
 
                 <div class="price-panel">
-                    <span class="price-label">Special Price</span>
+                    <span class="price-label">Price</span>
                     <div>
                         <strong id="productPrice">$180.00</strong>
-                        <span class="old-price" id="oldPrice">$250.00</span>
-                        <span class="discount-chip">28% Off</span>
+                        <span class="old-price" id="oldPrice" hidden></span>
                     </div>
                 </div>
 
@@ -122,7 +114,7 @@ require_once __DIR__ . '/../includes/session.php';
                 <h2>Why shoppers like it</h2>
                 <ul>
                     <li>Fast product preview with multiple photos.</li>
-                    <li>Clear price, discount, and availability information.</li>
+                    <li>Listing details and price are provided by the seller.</li>
                     <li>Responsive layout for phone, tablet, and desktop.</li>
                 </ul>
             </article>
