@@ -2,7 +2,7 @@
 include __DIR__ . '/../config/database.php';
 
 $token = (string) ($_GET['token'] ?? '');
-if (!preg_match('/^[a-f0-9]{32}$/i', $token)) {
+if (!preg_match('/^[a-f0-9]{64}$/i', $token)) {
     http_response_code(400);
     exit('Invalid or expired password reset link.');
 }

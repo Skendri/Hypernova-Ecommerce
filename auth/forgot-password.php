@@ -15,7 +15,6 @@ $toastClass = "";
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
     <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/295/295128.png">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <title>forgot password</title>
 </head>
 
@@ -50,13 +49,11 @@ $toastClass = "";
                 <label for="email"><i class="fa fa-envelope"></i> Email</label>
                 <input type="email" name="email" id="email"
                     class="form-control" required>
-                <span id="email-check" class="position-absolute"
-                    style="right: 10px; top: 50%; transform: translateY(-50%);"></span>
             </div>
 
             <div class="col mb-3 mt-3">
                 <button type="submit" class="btn bg-dark" style="font-weight: 600; color:white;">
-                    Send email to check
+                    Send reset link
                 </button>
             </div>
             <div class="col mb-2 mt-4">
@@ -70,29 +67,7 @@ $toastClass = "";
     </div>
 
     <script>
-        $(document).ready(function() {
-            $('#email').on('blur', function() {
-                var email = $(this).val();
-                if (email) {
-                    $.ajax({
-                        url: 'check_email.php',
-                        type: 'POST',
-                        data: {
-                            email: email
-                        },
-                        success: function(response) {
-                            if (response == 'exists') {
-                                $('#email-check').html('<i class="fa fa-check text-success"></i>');
-                            } else {
-                                $('#email-check').html('<i class="fa fa-times text-danger"></i>');
-                            }
-                        }
-                    });
-                } else {
-                    $('#email-check').html('');
-                }
-            });
-
+        document.addEventListener('DOMContentLoaded', function() {
             let toastElList = [].slice.call(document.querySelectorAll('.toast'))
             let toastList = toastElList.map(function(toastEl) {
                 return new bootstrap.Toast(toastEl, {

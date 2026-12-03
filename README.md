@@ -84,10 +84,13 @@ Before installing and running the application locally, make sure the following t
    DB_PASS=
    DB_NAME=hypernova_ecommerce
 
+   APP_BASE_URL=https://example.com
+
    SMTP_HOST=smtp.gmail.com
    SMTP_USERNAME=your-email@gmail.com
    SMTP_PASSWORD=your-app-password
    SMTP_PORT=587
+   SMTP_FROM_EMAIL=your-email@example.com
 
    API_KEY=your-news-api-key
    ```
@@ -122,6 +125,7 @@ For the project to run properly, the following environment variables should be a
 - `DB_USER`
 - `DB_PASS`
 - `DB_NAME`
+- `APP_BASE_URL` (public application URL; use HTTPS in production)
 - `SMTP_HOST`
 - `SMTP_USERNAME`
 - `SMTP_PASSWORD`
